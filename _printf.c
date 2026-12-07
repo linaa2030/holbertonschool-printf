@@ -36,6 +36,41 @@ static int print_string(const char *str)
 }
 
 /**
+ * print_number - Prints a signed integer.
+ * @value: Integer to print.
+ *
+ * Return: Number of characters printed.
+ */
+static int print_number(int value)
+{
+	unsigned int n = (unsigned int)value;
+	char digits[32];
+	int i = 0, count = 0;
+
+	if (value < 0)
+	{
+		if (print_char('-') == -1)
+			return (-1);
+		count++;
+		n = 0u - n;
+	}
+
+	do {
+		digits[i++] = '0' + n % 10;
+		n /= 10;
+	} while (n != 0);
+
+	while (i > 0)
+	{
+		if (print_char(digits[--i]) == -1)
+			return (-1);
+		count++;
+	}
+
+	return (count);
+}
+
+/**
  * print_format - Handles conversion specifiers.
  * @c: Conversion character.
  * @args: Variable arguments.
@@ -46,6 +81,9 @@ static int print_format(char c, va_list *args)
 {
 	switch (c)
 	{
+	case 'd':
+	case 'i':
+		return (print_number(va_arg(*args, int)));
 	case 'c':
 		return (print_char((char)va_arg(*args, int)));
 	case 's':
